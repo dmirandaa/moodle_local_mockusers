@@ -36,7 +36,7 @@ jobs:
         if: steps.check_tag.outputs.exists == 'false'
         run: |
           mkdir -p dist/mockusers
-          rsync -a --exclude='.git' --exclude='dist' . dist/mockusers/
+          rsync -a --exclude='.git' --exclude='.github' --exclude='dist' . dist/mockusers/
           cd dist
           zip -r "../mockusers-v${{ steps.get_version.outputs.version }}.zip" mockusers/
 
